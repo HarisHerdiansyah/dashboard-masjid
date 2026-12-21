@@ -1,5 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
+import StudiesView from './-components/StudiesView';
 
 export const Route = createFileRoute('/(protected)/studies/')({
-  component: () => <div>Hello "/(protected)/studies/"!</div>,
-})
+  component: () => <StudiesView />,
+});

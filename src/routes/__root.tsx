@@ -1,6 +1,10 @@
 import { createRootRoute } from '@tanstack/react-router';
-import RootLayout from '@/view/RootLayout';
+import { Outlet } from '@tanstack/react-router';
 
 export const Route = createRootRoute({
-  component: () => <RootLayout />,
+  component: () => (
+    <main className='min-h-screen max-w-md mx-auto p-4 border border-mist-700 bg-[#101016] space-y-2'>
+      <Outlet />
+    </main>
+  ),
 });

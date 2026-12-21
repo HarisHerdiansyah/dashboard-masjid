@@ -16,6 +16,8 @@ import { Route as protectedMediaIndexRouteImport } from './routes/(protected)/me
 import { Route as protectedRunningTextIndexRouteImport } from './routes/(protected)/running-text/index'
 import { Route as protectedSettingsIndexRouteImport } from './routes/(protected)/settings/index'
 import { Route as protectedStudiesIndexRouteImport } from './routes/(protected)/studies/index'
+import { Route as protectedStudiesIdRouteImport } from './routes/(protected)/studies/$id'
+import { Route as protectedStudiesAddRouteImport } from './routes/(protected)/studies/add'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,9 +54,21 @@ const protectedStudiesIndexRoute = protectedStudiesIndexRouteImport.update({
   path: '/studies/',
   getParentRoute: () => protectedRouteRoute,
 } as any)
+const protectedStudiesIdRoute = protectedStudiesIdRouteImport.update({
+  id: '/studies/$id',
+  path: '/studies/$id',
+  getParentRoute: () => protectedRouteRoute,
+} as any)
+const protectedStudiesAddRoute = protectedStudiesAddRouteImport.update({
+  id: '/studies/add',
+  path: '/studies/add',
+  getParentRoute: () => protectedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/studies/$id': typeof protectedStudiesIdRoute
+  '/studies/add': typeof protectedStudiesAddRoute
   '/dashboard/': typeof protectedDashboardIndexRoute
   '/media/': typeof protectedMediaIndexRoute
   '/running-text/': typeof protectedRunningTextIndexRoute
@@ -63,6 +77,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/studies/$id': typeof protectedStudiesIdRoute
+  '/studies/add': typeof protectedStudiesAddRoute
   '/dashboard': typeof protectedDashboardIndexRoute
   '/media': typeof protectedMediaIndexRoute
   '/running-text': typeof protectedRunningTextIndexRoute
@@ -73,6 +89,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(protected)': typeof protectedRouteRouteWithChildren
+  '/(protected)/studies/$id': typeof protectedStudiesIdRoute
+  '/(protected)/studies/add': typeof protectedStudiesAddRoute
   '/(protected)/dashboard/': typeof protectedDashboardIndexRoute
   '/(protected)/media/': typeof protectedMediaIndexRoute
   '/(protected)/running-text/': typeof protectedRunningTextIndexRoute
@@ -83,17 +101,29 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/studies/$id'
+    | '/studies/add'
     | '/dashboard/'
     | '/media/'
     | '/running-text/'
     | '/settings/'
     | '/studies/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/media' | '/running-text' | '/settings' | '/studies'
+  to:
+    | '/'
+    | '/studies/$id'
+    | '/studies/add'
+    | '/dashboard'
+    | '/media'
+    | '/running-text'
+    | '/settings'
+    | '/studies'
   id:
     | '__root__'
     | '/'
     | '/(protected)'
+    | '/(protected)/studies/$id'
+    | '/(protected)/studies/add'
     | '/(protected)/dashboard/'
     | '/(protected)/media/'
     | '/(protected)/running-text/'
@@ -157,10 +187,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof protectedStudiesIndexRouteImport
       parentRoute: typeof protectedRouteRoute
     }
+    '/(protected)/studies/$id': {
+      id: '/(protected)/studies/$id'
+      path: '/studies/$id'
+      fullPath: '/studies/$id'
+      preLoaderRoute: typeof protectedStudiesIdRouteImport
+      parentRoute: typeof protectedRouteRoute
+    }
+    '/(protected)/studies/add': {
+      id: '/(protected)/studies/add'
+      path: '/studies/add'
+      fullPath: '/studies/add'
+      preLoaderRoute: typeof protectedStudiesAddRouteImport
+      parentRoute: typeof protectedRouteRoute
+    }
   }
 }
 
 interface protectedRouteRouteChildren {
+  protectedStudiesIdRoute: typeof protectedStudiesIdRoute
+  protectedStudiesAddRoute: typeof protectedStudiesAddRoute
   protectedDashboardIndexRoute: typeof protectedDashboardIndexRoute
   protectedMediaIndexRoute: typeof protectedMediaIndexRoute
   protectedRunningTextIndexRoute: typeof protectedRunningTextIndexRoute
@@ -169,6 +215,8 @@ interface protectedRouteRouteChildren {
 }
 
 const protectedRouteRouteChildren: protectedRouteRouteChildren = {
+  protectedStudiesIdRoute: protectedStudiesIdRoute,
+  protectedStudiesAddRoute: protectedStudiesAddRoute,
   protectedDashboardIndexRoute: protectedDashboardIndexRoute,
   protectedMediaIndexRoute: protectedMediaIndexRoute,
   protectedRunningTextIndexRoute: protectedRunningTextIndexRoute,
