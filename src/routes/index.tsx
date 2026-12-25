@@ -1,10 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import OnboardView from './-components/OnboardView';
 
 export const Route = createFileRoute('/')({
-  component: () => (
-    <section>
-      <h1>Dashboard Masjid</h1>
-      <p>Selamat datang di dashboard masjid.</p>
-    </section>
-  ),
+  // beforeLoad: () => {
+  //   if (isAuthenticated()) {
+  //     throw redirect({ to: '/dashboard', replace: true })
+  //   }
+  // },
+  component: () => <OnboardView />,
 });
