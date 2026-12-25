@@ -1,5 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
+import SettingsView from './-components/SettingsView';
 
 export const Route = createFileRoute('/(protected)/settings/')({
-  component: () => <div>Hello "/(protected)/settings/"!</div>,
-})
+  component: () => <SettingsView />,
+});

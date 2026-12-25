@@ -206,19 +206,22 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
   }
+
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+
   html {
     @apply font-sans;
   }
 }
 
 @utility foreground-card {
-  @apply p-5 bg-primary-foreground rounded-3xl;
+  @apply p-5 bg-primary-foreground rounded-xl;
 }

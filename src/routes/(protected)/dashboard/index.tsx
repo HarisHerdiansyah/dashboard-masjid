@@ -1,5 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
+import DashboardView from './-components/DashboardView';
 
 export const Route = createFileRoute('/(protected)/dashboard/')({
-  component: () => <div>Hello "/(protected)/dashboard/"!</div>,
-})
+  component: () => <DashboardView />,
+});
